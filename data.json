@@ -1,4 +1,7 @@
 {
   "showTopMarker": true,
-  "showSectorDividers": false
+  "showSectorDividers": false,
+  "sectorOpacity": 0.6,
+  "textColor": "#ffffff",
+  "customSectorColor": "#000000"
 }

@@ -1,11 +1,20 @@
 export interface LuopanSettings {
     showTopMarker: boolean;
     showSectorDividers: boolean;
+    // 新增：扇区填充不透明度 (0-1)
+    sectorOpacity: number;
+    // 新增：文字颜色（支持 hex 或 css 颜色字符串）
+    textColor: string;
+    // 新增：自定义盘面颜色（若为空，则使用图层自带的颜色或主题色）
+    customSectorColor: string;
 }
 
 export const DEFAULT_SETTINGS: LuopanSettings = {
     showTopMarker: true,
-    showSectorDividers: true
+    showSectorDividers: true,
+    sectorOpacity: 0.65,            // 默认较高透明度
+    textColor: '#ffffff',           // 默认白色文字
+    customSectorColor: '',          // 默认空，即使用各自逻辑
 };
 
 export interface LuopanLayer {
