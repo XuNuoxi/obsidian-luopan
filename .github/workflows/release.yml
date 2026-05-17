@@ -1,0 +1,37 @@
+name: Build and Release Obsidian Plugin
+
+on:
+  push:
+    tags:
+      - 'v*'   # 推送 v 开头的标签时触发
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build plugin
+        run: npm run build
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          name: Release ${{ github.ref_name }}
+          files: |
+            main.js
+            manifest.json
+            styles.css
+          body: |
+            自动构建的 Obsidian‑LuoPan 插件。
+            安装方法：将 `main.js`、`manifest.json`、`styles.css` 放入 `.obsidian/plugins/obsidian-luopan/`。
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
