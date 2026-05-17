@@ -3,7 +3,8 @@
     "name": "Obsidian-LuoPan",
     "version": "1.0.0",
     "minAppVersion": "0.15.0",
-    "description": "我的罗盘插件",
-    "author": "NxuoXi Xu",
+    "description": "交互式罗盘与旭日图",
+    "author": "XuNuoxi",
+    "authorUrl": "https://github.com/XuNuoxi",
     "isDesktopOnly": false
 }
